@@ -23,7 +23,8 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
-      - run: npm ci
+      - run: npm install --global pnpm@10.34.10 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: npm run lint
       - run: npm test
       - run: npm run check:package
