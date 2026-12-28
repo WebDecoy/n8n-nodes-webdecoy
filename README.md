@@ -42,10 +42,14 @@ The example is a periodic digest, not an exactly-once alert queue. Window bounda
 
 ## Development
 
+Use pnpm for the development toolchain. Its workspace pins apply only to this checkout. The published node uses the n8n host’s workflow package.
+
 ```sh
-npm ci
+npm install --global pnpm@10.34.10
+pnpm install --frozen-lockfile --ignore-scripts
 npm run lint
 npm test
+npm run check:package
 ```
 
 The programmatic node holds one time window across dependent cursor requests, enforces the total limit and avoids forwarding partial results after a page failure.
